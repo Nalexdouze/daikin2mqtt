@@ -1,0 +1,15 @@
+services:
+  daikin2mqtt_status:
+    build: .
+    container_name: daikin2mqtt_status
+    restart: unless-stopped
+    volumes: ["../config.json:/app/config.json"]
+    environment: ["TZ=Europe/Paris"]
+    command: ["python", "daikin2mqtt_status.py"]
+  daikin2mqtt_cmd:
+    build: .
+    container_name: daikin2mqtt_cmd
+    restart: unless-stopped
+    volumes: ["../config.json:/app/config.json"]
+    environment: ["TZ=Europe/Paris"]
+    command: ["python", "daikin2mqtt_cmd.py"]

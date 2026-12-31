@@ -1,0 +1,29 @@
+{
+  "log_level": "INFO",
+  "mqtt": {
+    "prefix_topic": "daikin",
+    "broker": "192.168.1.10",
+    "port": 1883,
+    "username": "mon_utilisateur",
+    "password": "mon_mot_de_passe"
+  },
+  "daikin": {
+    "status_period": 300,
+    "basic_info_period": 3600
+  },
+  "inverters": [
+    {
+      "ip_addr": "192.168.1.21",
+      "friendly_name": "salon",
+      "ssid": ""
+    },
+    {
+      "ip_addr": "192.168.1.22",
+      "friendly_name": "chambre",
+      "ssid": ""
+    }
+  ],
+  "homeassistant": {
+    "discovery_prefix": "homeassistant"
+  }
+}

@@ -1,0 +1,23 @@
+[package]
+name = "daikin2mqtt"
+version = "2.0.0"
+edition = "2024"
+license = "GPL-3.0-only"
+repository = "https://github.com/Nalexdouze/daikin2mqtt"
+description = "Climatiseurs Daikin (API HTTP locale) : état et commandes en MQTT + annonces Home Assistant"
+publish = false
+
+[dependencies]
+chrono = { version = "0.4.46", default-features = false, features = ["clock", "std"] }
+ctrlc = { version = "3.5.4", features = ["termination"] }
+rumqttc = { version = "0.25.1", default-features = false }
+serde = { version = "1.0.230", features = ["derive"] }
+# preserve_order : les champs sortent dans l'ordre donné par le climatiseur, comme avec la version Python
+serde_json = { version = "1.0.157", features = ["preserve_order"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

@@ -1,0 +1,12 @@
+services:
+  daikin2mqtt:
+    build: .
+    container_name: daikin2mqtt
+    restart: unless-stopped
+    volumes:
+      # Monté en écriture : les SSID manquants y sont enregistrés au démarrage
+      - ./config.json:/app/config.json
+    logging:
+      driver: journald
+    environment:
+      - TZ=Europe/Paris
